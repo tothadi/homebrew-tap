@@ -1,6 +1,6 @@
 cask "ghostpane" do
-  version "0.2.2"
-  sha256 "82f79d58723deb1698b15d6afc6a1fd2ccff30f96144f230e176ea04cede5b71"
+  version "0.2.3"
+  sha256 "327550341c61fb1c2cf29e31a9aea8a9664d758691f6d42ae5a86f2266d52964"
 
   url "https://github.com/tothadi/ghostpane/releases/download/v#{version}/ghostpane-#{version}-macos-arm64.zip"
   name "GhostPane"
