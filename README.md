@@ -17,11 +17,20 @@ Linux (x86_64):
 brew install tothadi/tap/ghostpane
 ```
 
-Then register the MCP server with your agent, e.g. Claude Code:
+Then start GhostPane's background service (a launchd agent on macOS, a systemd user unit on Linux), so your agents
+share one browser and its logins, each with its own tabs:
 
 ```sh
-claude mcp add ghostpane -- ghostpane mcp --profiles ~/.ghostpane/profiles
+ghostpane service install
 ```
+
+In Claude Code, the GhostPane plugin connects to it and adds a skill for using the browser:
+
+```text
+/plugin install ghostpane --marketplace tothadi/ghostpane
+```
+
+Other MCP clients run `ghostpane mcp --shared` over stdio, e.g. `claude mcp add ghostpane -- ghostpane mcp --shared`.
 
 On macOS the app is signed ad hoc, not notarized. The cask clears the download quarantine, so macOS doesn't block the
 first launch, also when an MCP client starts it. On Linux, where unprivileged user namespaces are restricted (Ubuntu
@@ -32,4 +41,5 @@ and Debian, the `.deb` from the [GitHub releases](https://github.com/tothadi/gho
 
 GhostPane's release workflow updates `Casks/ghostpane.rb` and `Formula/ghostpane.rb` here; don't edit them by hand.
 Their templates are in [`packaging/homebrew/`](https://github.com/tothadi/ghostpane/tree/development/packaging/homebrew).
-`brew upgrade` brings new versions.
+`brew upgrade` brings new versions; the service restarts on the new one by itself. Before `brew uninstall`, remove
+the service with `ghostpane service uninstall` (`brew uninstall --zap` also deletes its data).
