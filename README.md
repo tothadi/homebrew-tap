@@ -39,7 +39,18 @@ and Debian, the `.deb` from the [GitHub releases](https://github.com/tothadi/gho
 
 ## Updates
 
+```sh
+brew upgrade --cask ghostpane   # macOS
+brew upgrade ghostpane          # Linux
+```
+
+The tap has a cask (macOS) and a formula (Linux) of the same name. Without `--cask`, Homebrew picks the formula,
+which doesn't install on macOS. Homebrew 7 loads recipes only from taps you trust: installing by the full name
+(`tothadi/tap/ghostpane`) trusts that recipe. If an upgrade stops with "Refusing to load ... from untrusted tap", run
+`brew trust tothadi/tap` once.
+
+The background service restarts on the new version by itself. Before `brew uninstall`, remove the service with
+`ghostpane service uninstall` (`brew uninstall --zap` also deletes its data).
+
 GhostPane's release workflow updates `Casks/ghostpane.rb` and `Formula/ghostpane.rb` here; don't edit them by hand.
 Their templates are in [`packaging/homebrew/`](https://github.com/tothadi/ghostpane/tree/development/packaging/homebrew).
-`brew upgrade` brings new versions; the service restarts on the new one by itself. Before `brew uninstall`, remove
-the service with `ghostpane service uninstall` (`brew uninstall --zap` also deletes its data).
