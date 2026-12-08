@@ -1,6 +1,6 @@
 cask "ghostpane" do
-  version "0.1.0"
-  sha256 "ba57eca1e78cfb7f746894358f7677507f954cd11044f88d15645b39b81ea308"
+  version "0.2.0"
+  sha256 "679e258e11694a524a6f1ba6407702225e78eca48167cfd4d1c1c08e0b3ba960"
 
   url "https://github.com/tothadi/ghostpane/releases/download/v#{version}/ghostpane-#{version}-macos-arm64.zip"
   name "GhostPane"
@@ -22,4 +22,19 @@ cask "ghostpane" do
         writable_paths: ["GhostPane.app"],
         writable_base:  :appdir
   end
+
+  # `ghostpane service install` (a launchd agent) restarts itself when an upgrade replaces the binary. It is not
+  # removed by `uninstall launchctl:`, which Homebrew also runs on upgrades and would drop the user's service.
+  zap launchctl: "io.github.tothadi.ghostpane",
+      trash:     [
+        "~/Library/Application Support/GhostPane",
+        "~/Library/Logs/GhostPane",
+      ]
+
+  caveats <<~EOS
+    To share one browser between agents, run it as a background service:
+      ghostpane service install
+      claude mcp add ghostpane -- ghostpane mcp --shared
+    Before uninstalling GhostPane, remove the service: ghostpane service uninstall
+  EOS
 end

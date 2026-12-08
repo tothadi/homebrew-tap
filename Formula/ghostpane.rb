@@ -1,9 +1,9 @@
 class Ghostpane < Formula
   desc "Web browser built for AI agents"
   homepage "https://github.com/tothadi/ghostpane"
-  url "https://github.com/tothadi/ghostpane/releases/download/v0.1.0/ghostpane-0.1.0-linux-x86_64.tar.gz"
-  version "0.1.0"
-  sha256 "acb8c9d58ed7c80464b725c713a975c4cc88da95519958e5d8f03c53a141cbc9"
+  url "https://github.com/tothadi/ghostpane/releases/download/v0.2.0/ghostpane-0.2.0-linux-x86_64.tar.gz"
+  version "0.2.0"
+  sha256 "5a684a6dc87ba80cba3350e1f3d5c74f554144b9dff0a41167e7f1dbd2907bde"
   license "MIT"
 
   depends_on arch: :x86_64
@@ -22,10 +22,16 @@ class Ghostpane < Formula
         sudo chown root:root #{opt_libexec}/chrome-sandbox
         sudo chmod 4755 #{opt_libexec}/chrome-sandbox
       On Ubuntu and Debian, the .deb from the GitHub release sets this up by itself.
+
+      To share one browser between agents, run it as a background service (a systemd user unit, restarted after
+      upgrades):
+        ghostpane service install
+        claude mcp add ghostpane -- ghostpane mcp --shared
+      Before uninstalling GhostPane, remove the service: ghostpane service uninstall
     EOS
   end
 
   test do
-    assert_match "usage: ghostpane", shell_output("#{bin}/ghostpane --help 2>&1", 2)
+    assert_equal "ghostpane #{version}", shell_output("#{bin}/ghostpane --version").strip
   end
 end
