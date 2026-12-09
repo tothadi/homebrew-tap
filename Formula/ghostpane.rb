@@ -1,9 +1,9 @@
 class Ghostpane < Formula
   desc "Web browser built for AI agents"
   homepage "https://github.com/tothadi/ghostpane"
-  url "https://github.com/tothadi/ghostpane/releases/download/v0.2.4/ghostpane-0.2.4-linux-x86_64.tar.gz"
-  version "0.2.4"
-  sha256 "f44a45d17674181c7ca8770677544ed7795b6a9e31d52e27242d744cbd61f077"
+  url "https://github.com/tothadi/ghostpane/releases/download/v0.3.0/ghostpane-0.3.0-linux-x86_64.tar.gz"
+  version "0.3.0"
+  sha256 "4a8226fbce7a47d52aff6298fae849cc4abaad8138f384b6d0433235102ce882"
   license "MIT"
 
   depends_on arch: :x86_64
